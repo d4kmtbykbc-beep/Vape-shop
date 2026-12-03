@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METKIY SHOP</title>
+  <link rel="canonical" href="https://metkiyshop.pl/">
+  <meta property="og:title" content="METKIY SHOP">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metkiyshop.pl/">
+  <meta name="description" content="METKIY SHOP – liquidy, urządzenia i grzałki. Sprzedaż wyłącznie osobom pełnoletnim.">
+  <meta property="og:description" content="METKIY SHOP – liquidy, urządzenia i grzałki. Sprzedaż wyłącznie osobom pełnoletnim.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; color: #333; background: linear-gradient(rgba(230,244,242,0.8), rgba(230,244,242,0.8)), url('images/bg.jpg') center / cover fixed no-repeat; line-height: 1.5; overflow-x: hidden; min-height: 100vh; }
+    .shape { position: fixed; pointer-events: none; z-index: -1; }
+    .shape-circle { border-radius: 50%; }
+    .shape-square { border-radius: 12px; transform: rotate(20deg); }
+    .shape-triangle { width: 0; height: 0; background: none !important; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 104px solid; }
+    .shape-ring { border-radius: 50%; background: none !important; border: 14px solid; }
+    header { background: #2c3e50; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .cart-link { background: #e67e22; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.95rem; }
+    .lang-switch button { background: transparent; color: #fff; border: 1px solid #fff; padding: 0.3rem 0.6rem; margin-left: 0.3rem; border-radius: 4px; cursor: pointer; }
+    .lang-switch button.active { background: #fff; color: #2c3e50; }
+    .warning { background: #fff3cd; padding: 0.75rem 2rem; font-size: 0.9rem; text-align: center; }
+    .filters { max-width: 1100px; margin: 1.5rem auto 0; padding: 0 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn { background: #fff; color: #2c3e50; border: 1px solid #2c3e50; padding: 0.4rem 0.9rem; border-radius: 20px; cursor: pointer; font-size: 0.9rem; }
+    .filter-btn.active { background: #2c3e50; color: #fff; }
+    .catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding: 1.5rem 2rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .product { background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+    .search-row { max-width: 1100px; margin: 1.5rem auto 0; padding: 0 2rem; }
+    .search-row input { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    body.dark .search-row input { background: #121c1f; color: #e6e6e6; border-color: #3d5560; }
+    .product-img { width: 100%; height: 180px; object-fit: contain; background: #f4f6f8; border-radius: 6px; margin-bottom: 0.75rem; }
+    body.dark .product-img { background: #263940; }
+    .product h3 { margin-bottom: 0.5rem; }
+    .price { font-weight: bold; margin: 0.5rem 0 1rem; }
+    .btn { background: #27ae60; color: #fff; border: none; padding: 0.6rem 1rem; border-radius: 5px; cursor: pointer; font-size: 0.95rem; margin-top: auto; }
+    .btn:hover { opacity: 0.9; }
+    .btn-small { padding: 0.2rem 0.6rem; background: #2c3e50; }
+    .btn-remove { background: #c0392b; }
+    .info { max-width: 1100px; margin: 0 auto 2rem; padding: 0 2rem; }
+    .info section { background: #fff; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; }
+    .cart { max-width: 1100px; margin: 0 auto 2rem; padding: 0 2rem; }
+    .cart-box { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+    .qty { display: flex; align-items: center; gap: 0.5rem; }
+    .qty span { min-width: 1.5rem; text-align: center; }
+    .delivery { margin: 1.25rem 0; padding: 1rem; background: #f4f6f8; border-radius: 6px; }
+    .delivery label { display: block; margin: 0.4rem 0; cursor: pointer; }
+    .form-row { margin-top: 0.75rem; }
+    .form-row label { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .form-row input { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    .hidden { display: none !important; }
+    .total { font-size: 1.1rem; font-weight: bold; margin: 1rem 0; text-align: right; }
+    .order-btn { width: 100%; padding: 0.8rem; font-size: 1rem; background: #2c3e50; }
+    .empty { color: #777; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
+    .modal.hidden { display: none; }
+    .modal-box { background: #fff; padding: 2rem; border-radius: 8px; max-width: 460px; width: 100%; }
+    .modal-box button { margin: 0.5rem; padding: 0.6rem 1.2rem; border: none; border-radius: 5px; cursor: pointer; color: #fff; }
+    .pay-options label, .coil-options label { display: block; margin: 0.6rem 0; cursor: pointer; }
+    .bank-info { font-size: 0.9rem; background: #f4f6f8; padding: 0.75rem; border-radius: 6px; margin-top: 0.75rem; }
+    .pay-total { font-weight: bold; margin-top: 1rem; }
+    .yes { background: #27ae60; }
+    .no { background: #c0392b; }
+    .cookie { position: fixed; bottom: 0; left: 0; right: 0; background: #2c3e50; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .cookie.hidden { display: none; }
+    .cookie button { background: #e67e22; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+    footer { background: #2c3e50; color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; font-size: 0.9rem; }
+
+    .hero { background: linear-gradient(135deg, #1abc9c, #2c3e50); color: #fff; text-align: center; padding: 3.5rem 2rem; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto 1.5rem; }
+    .hero-btn { display: inline-block; background: #e67e22; color: #fff; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 5px; font-size: 1rem; }
+    .hero-btn:hover { opacity: 0.9; }
+    .home-cats { max-width: 1100px; margin: 1.5rem auto 0; padding: 0 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+    .home-cats a { background: #fff; color: #2c3e50; border: 1px solid #2c3e50; text-decoration: none; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.9rem; }
+    .home-cats a:hover { background: #2c3e50; color: #fff; }
+    .home-content { max-width: 1100px; margin: 1.5rem auto 0; padding: 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
+    .home-card { background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .home-card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; color: #2c3e50; }
+    body.dark .home-card { background: #1e2d33; color: #e6e6e6; }
+    body.dark .home-card h2 { color: #e6e6e6; }
+    body.dark .home-cats a { background: #1e2d33; color: #e6e6e6; border-color: #5d7a86; }
+    .hint { display: block; font-size: 0.8rem; color: #777; margin-top: 0.25rem; }
+    body.dark .hint { color: #9aa8ad; }
+    .theme-btn { background: transparent; color: #fff; border: 1px solid #fff; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.95rem; }
+
+    /* ===== TRYB CIEMNY ===== */
+    body.dark { background: linear-gradient(rgba(18,28,31,0.85), rgba(18,28,31,0.85)), url('images/bg.jpg') center / cover fixed no-repeat; color: #e6e6e6; }
+    body.dark header, body.dark footer, body.dark .cookie { background: #0b1214; }
+    body.dark .warning { background: #4a3f1a; color: #f5e6b3; }
+    body.dark .product, body.dark .cart-box, body.dark .info section, body.dark .modal-box { background: #1e2d33; color: #e6e6e6; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    body.dark .delivery, body.dark .bank-info { background: #263940; }
+    body.dark .cart-item { border-color: #2e434b; }
+    body.dark .form-row input { background: #121c1f; color: #e6e6e6; border-color: #3d5560; }
+    body.dark .filter-btn { background: #1e2d33; color: #e6e6e6; border-color: #5d7a86; }
+    body.dark .filter-btn.active { background: #5d7a86; color: #fff; }
+    body.dark .btn-small { background: #3d5560; }
+    body.dark .empty { color: #9aa8ad; }
+    body.dark .lang-switch button, body.dark .theme-btn { border-color: #ccc; color: #e6e6e6; }
+    body.dark .lang-switch button.active { background: #ccc; color: #0b1214; }
+  </style>
+</head>
+<body>
+
+  <!-- dekoracyjne kształty w tle -->
+  <div class="shape shape-circle" style="width:260px;height:260px;top:-60px;left:-80px;background:#1abc9c;opacity:.25;"></div>
+  <div class="shape shape-ring" style="width:180px;height:180px;top:180px;right:-40px;border-color:#e67e22;opacity:.35;"></div>
+  <div class="shape shape-square" style="width:120px;height:120px;top:55%;left:6%;background:#2c3e50;opacity:.12;"></div>
+  <div class="shape shape-triangle" style="top:70%;right:8%;border-bottom-color:#27ae60;opacity:.25;"></div>
+  <div class="shape shape-circle" style="width:90px;height:90px;bottom:12%;left:45%;background:#e67e22;opacity:.2;"></div>
+  <div class="shape shape-square" style="width:70px;height:70px;top:35%;right:20%;background:#1abc9c;opacity:.18;"></div>
+
+  <div class="modal" id="ageModal">
+    <div class="modal-box" style="text-align:center;">
+      <h2 data-i18n="ageTitle"></h2>
+      <p data-i18n="ageText"></p>
+      <button class="yes" onclick="confirmAge()" data-i18n="ageYes"></button>
+      <button class="no" onclick="window.location.href='https://www.google.com'" data-i18n="ageNo"></button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="coilModal">
+    <div class="modal-box">
+      <h2 data-i18n="coilTitle"></h2>
+      <div id="coilOptions" class="coil-options" style="max-height:50vh; overflow-y:auto; padding-right:0.5rem;"></div>
+      <div style="text-align:right; margin-top:1rem;">
+        <button class="no" onclick="closeCoilModal()" data-i18n="payCancel"></button>
+        <button class="yes" onclick="confirmCoil()" data-i18n="coilConfirm"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="deliveryModal">
+    <div class="modal-box">
+      <h2 data-i18n="deliveryTitle"></h2>
+      <div id="deliveryOptions" class="pay-options"></div>
+      <p id="pickupInfo" class="hidden" style="margin-top:0.5rem; font-size:0.9rem;">
+        <span data-i18n="pickupAddressLabel"></span> <strong id="pickupAddress"></strong>
+      </p>
+      <div class="form-row" id="addressRow">
+        <label for="address" data-i18n="addressLabel"></label>
+        <input type="text" id="address" data-i18n-ph="addressPh">
+      </div>
+      <div style="text-align:right; margin-top:1rem;">
+        <button class="no" onclick="closeDeliveryModal()" data-i18n="payCancel"></button>
+        <button class="yes" onclick="confirmDelivery()" data-i18n="deliveryNext"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="payModal">
+    <div class="modal-box">
+      <h2 data-i18n="payTitle"></h2>
+      <div id="payOptions" class="pay-options"></div>
+      <div id="bankInfo" class="bank-info hidden"></div>
+      <p class="pay-total">
+        <span data-i18n="totalLabel"></span> <span id="payTotal">0 zł</span>
+      </p>
+      <div style="text-align:right; margin-top:1rem;">
+        <button class="no" onclick="backToDelivery()" data-i18n="payBack"></button>
+        <button class="no" onclick="closePayModal()" data-i18n="payCancel"></button>
+        <button class="yes" onclick="confirmOrder()" data-i18n="payConfirm"></button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <strong><a href="#top" style="color:#fff;text-decoration:none;">METKIY SHOP</a></strong>
+    <div class="header-right">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Tryb jasny / ciemny">🌙</button>
+      <button class="cart-link" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+        🛒 <span id="cartCount">0</span>
+      </button>
+      <div class="lang-switch">
+        <button data-lang="pl" class="active" onclick="setLang('pl')">PL</button>
+        <button data-lang="en" onclick="setLang('en')">EN</button>
+        <button data-lang="ru" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="warning" data-i18n="warning"></div>
+
+  <section class="hero" id="top">
+    <h1 data-i18n="heroTitle"></h1>
+    <p data-i18n="heroText"></p>
+    <a class="hero-btn" href="#katalog" onclick="showCatalog()" data-i18n="heroBtn"></a>
+  </section>
+
+  <div class="home-cats">
+    <a href="#katalog" onclick="showCatalog('liquid')" data-i18n="catLiquid"></a>
+    <a href="#katalog" onclick="showCatalog('device')" data-i18n="catDevice"></a>
+    <a href="#katalog" onclick="showCatalog('pod')" data-i18n="homeCoils"></a>
+  </div>
+
+  <main class="home-content">
+    <section class="home-card">
+      <h2 data-i18n="storesTitle"></h2>
+      <p data-i18n="storesText"></p>
+    </section>
+    <section class="home-card">
+      <h2 data-i18n="ordersTitle"></h2>
+      <p data-i18n="ordersText"></p>
+    </section>
+  </main>
+
+  <div id="katalog"></div>
+
+  <div id="catalogSection" class="hidden">
+  <div class="search-row"><input type="search" id="search" data-i18n-ph="searchPh" oninput="renderCatalog()"></div>
+  <nav class="filters" id="filters"></nav>
+  <nav class="filters hidden" id="brandFilters" style="margin-top:0.75rem;"></nav>
+
+  <main class="catalog" id="catalog"></main>
+  </div>
+
+  <div class="cart hidden" id="cart">
+    <div class="cart-box">
+      <h2 data-i18n="cartTitle"></h2>
+      <div id="cartItems"></div>
+
+      <div class="form-row">
+        <label for="name" data-i18n="nameLabel"></label>
+        <input type="text" id="name" minlength="6" data-i18n-ph="namePh">
+        <small class="hint" data-i18n="nameHint"></small>
+      </div>
+      <div class="form-row">
+        <label for="phone" data-i18n="phoneLabel"></label>
+        <input type="tel" id="phone" data-i18n-ph="phonePh">
+      </div>
+
+      <div class="total">
+        <span data-i18n="totalLabel"></span> <span id="cartTotal">0 zł</span>
+      </div>
+
+      <button class="btn order-btn" onclick="placeOrder()" data-i18n="orderBtn"></button>
+    </div>
+  </div>
+
+  <div class="info">
+    <section>
+      <h2 data-i18n="contactsTitle"></h2>
+      <p>Email: <a href="mailto:czapin95@gmail.com">czapin95@gmail.com</a></p>
+      <p>Tel: <a href="tel:+48575549025">+48 575 549 025</a></p>
+    </section>
+  </div>
+
+  <div class="cookie" id="cookieBar">
+    <span data-i18n="cookieText"></span>
+    <button onclick="acceptCookies()" data-i18n="cookieBtn"></button>
+  </div>
+
+  <footer>
+    <p data-i18n="footer"></p>
+  </footer>
+
+  <script>
+    // ====== NASTAVENIA / USTAWIENIA ======
+    const SHOP_EMAIL = "czapin95@gmail.com";
+    const PICKUP_ADDRESS = "ul. Przykładowa 1, 00-000 Warszawa"; // wpisz swój adres odbioru
+
+    // Link do płatności kartą (np. Stripe Payment Link, Przelewy24, PayU) – wpisz własny
+    const CARD_PAYMENT_URL = "https://example.com/platnosc";
+
+    // Firmy kurierskie – nazwy i ceny wpisz własne (poniższe są przykładowe)
+    const COURIERS = [
+      { id: "inpost", name: "InPost Paczkomat", price: 14 },
+      { id: "dpd",    name: "DPD Kurier",       price: 18 },
+      { id: "dhl",    name: "DHL",              price: 20 },
+      { id: "orlen",  name: "Orlen Paczka",     price: 13 }
+    ];
+
+    const texts = {
+      ru: {
+        ageTitle: "Подтвердите возраст",
+        ageText: "Продукция с никотином предназначена только для лиц старше 18 лет.",
+        ageYes: "Мне есть 18",
+        ageNo: "Нет",
+        heroTitle: "Добро пожаловать в METKIY SHOP",
+        heroText: "Жидкости, устройства и испарители в одном месте. Оформите заказ онлайн, выберите самовывоз или доставку.",
+        heroBtn: "Перейти в каталог",
+        homeCoils: "Испарители",
+        storesTitle: "Точки продажи",
+        storesText: "Информация о физических точках продажи будет опубликована здесь.",
+        ordersTitle: "Заказы",
+        ordersText: "Выберите товары в каталоге, затем укажите данные для заказа. Курьерская доставка или самовывоз.",
+        warning: "Никотин вызывает сильную зависимость. Продукция не предназначена для несовершеннолетних, беременных и кормящих женщин.",
+        catAll: "Все",
+        searchPh: "Поиск товара или вкуса",
+        catLiquid: "Жидкости",
+        catDevice: "Устройства",
+        catPod: "Испарители",
+        brandLabel: "Марка:",
+        coilLabel: "Сопротивление:",
+        brandAll: "Все марки",
+        addToCart: "В корзину",
+        coilTitle: "Выберите сопротивление",
+        flavorTitle: "Выберите вкус",
+        flavorLabel: "Вкус:",
+        deliveryNext: "Далее",
+        payBack: "Назад",
+        coilConfirm: "Добавить в корзину",
+        cartTitle: "Корзина",
+        cartEmpty: "Корзина пуста",
+        deliveryTitle: "Получение заказа",
+        deliveryPickup: "Самовывоз (бесплатно)",
+        pickupAddressLabel: "Адрес самовывоза:",
+        addressLabel: "Адрес доставки / номер пункта",
+        addressPh: "Улица, дом, квартира, город, индекс или номер пункта",
+        nameLabel: "Имя и фамилия",
+        namePh: "Ваше имя и фамилия",
+        nameHint: "Минимум 6 знаков",
+        phoneLabel: "Телефон",
+        phonePh: "+48 ...",
+        totalLabel: "Итого:",
+        deliveryCostLabel: "Доставка",
+        orderBtn: "Оформить заказ",
+        orderErrCart: "Корзина пуста.",
+        orderErrName: "Укажите имя и телефон.",
+        orderErrNameLen: "Имя и фамилия должны содержать минимум 6 знаков.",
+        orderErrAddress: "Укажите адрес доставки.",
+        orderSubject: "Заказ с сайта",
+        payTitle: "Выберите способ оплаты",
+        payCod: "Оплата при получении",
+        payCard: "Оплата картой",
+        payCardInfo: "После подтверждения откроется защищённая страница оплаты картой.",
+        payBlik: "BLIK (реквизиты пришлём по email)",
+        payBankInfo: "Реквизиты для перевода:",
+        payCancel: "Отмена",
+        payConfirm: "Подтвердить и отправить",
+        paymentLabel: "Оплата",
+        contactsTitle: "Контакты",
+        cookieText: "Сайт использует cookies для корректной работы.",
+        cookieBtn: "Принять",
+        footer: "© 2026 METKIY SHOP. Продажа только совершеннолетним. Проконсультируйтесь с врачом."
+      },
+      en: {
+        ageTitle: "Confirm your age",
+        ageText: "Products containing nicotine are intended only for persons over 18 years of age.",
+        ageYes: "I am 18",
+        ageNo: "No",
+        heroTitle: "Welcome to METKIY SHOP",
+        heroText: "E-liquids, devices and coils in one place. Place your order online, then choose pickup or delivery.",
+        heroBtn: "Go to catalogue",
+        homeCoils: "Coils",
+        storesTitle: "Sales points",
+        storesText: "Information about physical sales points will be published here.",
+        ordersTitle: "Orders",
+        ordersText: "Choose products in the catalogue, then enter your order details. Courier delivery or personal pickup.",
+        warning: "Nicotine is highly addictive. The product is not intended for minors, pregnant or breastfeeding women.",
+        catAll: "All",
+        searchPh: "Search for a product or flavour",
+        catLiquid: "E-liquids",
+        catDevice: "Devices",
+        catPod: "Coils",
+        brandLabel: "Brand:",
+        coilLabel: "Resistance:",
+        brandAll: "All brands",
+        addToCart: "Add to cart",
+        coilTitle: "Choose coil resistance",
+        flavorTitle: "Choose flavour",
+        flavorLabel: "Flavour:",
+        deliveryNext: "Next",
+        payBack: "Back",
+        coilConfirm: "Add to cart",
+        cartTitle: "Cart",
+        cartEmpty: "Cart is empty",
+        deliveryTitle: "Order delivery",
+        deliveryPickup: "Pickup in person (free)",
+        pickupAddressLabel: "Pickup address:",
+        addressLabel: "Delivery address / parcel locker number",
+        addressPh: "Street, house/apartment number, city, postal code or parcel locker number",
+        nameLabel: "Full name",
+        namePh: "Your full name",
+        nameHint: "Minimum 6 characters",
+        phoneLabel: "Phone",
+        phonePh: "+48 ...",
+        totalLabel: "Total:",
+        deliveryCostLabel: "Delivery",
+        orderBtn: "Place order",
+        orderErrCart: "Your cart is empty.",
+        orderErrName: "Please enter your full name and phone number.",
+        orderErrNameLen: "Full name must be at least 6 characters long.",
+        orderErrAddress: "Please enter a delivery address.",
+        orderSubject: "Order from website",
+        payTitle: "Choose payment method",
+        payCod: "Cash on delivery",
+        payCard: "Card payment",
+        payCardInfo: "After confirmation, a secure card payment page will open.",
+        payBlik: "BLIK (details will be sent by email)",
+        payBankInfo: "Bank transfer details:",
+        payCancel: "Cancel",
+        payConfirm: "Confirm and send",
+        paymentLabel: "Payment",
+        contactsTitle: "Contact",
+        cookieText: "This site uses cookies to work properly.",
+        cookieBtn: "Accept",
+        footer: "© 2026 METKIY SHOP. Sales only to adults. Consult your doctor."
+      },
+      pl: {
+        ageTitle: "Potwierdź wiek",
+        ageText: "Produkty zawierające nikotynę są przeznaczone wyłącznie dla osób powyżej 18. roku życia.",
+        ageYes: "Mam 18 lat",
+        ageNo: "Nie",
+        heroTitle: "Witamy w METKIY SHOP",
+        heroText: "Liquidy, urządzenia i grzałki w jednym miejscu. Zamówienie składasz online, odbiór lub wysyłka według Twojego wyboru.",
+        heroBtn: "Przejdź do katalogu",
+        homeCoils: "Grzałki",
+        storesTitle: "Punkty sprzedaży",
+        storesText: "Informacje o stacjonarnych punktach sprzedaży zostaną opublikowane tutaj.",
+        ordersTitle: "Zamówienia",
+        ordersText: "Wybierz produkty w katalogu, a następnie podaj dane do zamówienia. Dostawa kurierska lub odbiór osobisty.",
+        warning: "Nikotyna mocno uzależnia. Produkt nie jest przeznaczony dla małoletnich, kobiet w ciąży i karmiących.",
+        catAll: "Wszystkie",
+        searchPh: "Szukaj produktu lub smaku",
+        catLiquid: "Liquidy",
+        catDevice: "Urządzenia",
+        catPod: "Grzała",
+        brandLabel: "Marka:",
+        coilLabel: "Opór:",
+        brandAll: "Wszystkie marki",
+        addToCart: "Do koszyka",
+        coilTitle: "Wybierz opór grzałki",
+        flavorTitle: "Wybierz smak",
+        flavorLabel: "Smak:",
+        deliveryNext: "Dalej",
+        payBack: "Wstecz",
+        coilConfirm: "Dodaj do koszyka",
+        cartTitle: "Koszyk",
+        cartEmpty: "Koszyk jest pusty",
+        deliveryTitle: "Odbiór zamówienia",
+        deliveryPickup: "Odbiór osobisty (bezpłatnie)",
+        pickupAddressLabel: "Adres odbioru:",
+        addressLabel: "Adres dostawy / numer punktu odbioru",
+        addressPh: "Ulica, numer domu/mieszkania, miasto, kod pocztowy lub numer paczkomatu",
+        nameLabel: "Imię i nazwisko",
+        namePh: "Twoje imię i nazwisko",
+        nameHint: "Minimum 6 znaków",
+        phoneLabel: "Telefon",
+        phonePh: "+48 ...",
+        totalLabel: "Razem:",
+        deliveryCostLabel: "Dostawa",
+        orderBtn: "Złóż zamówienie",
+        orderErrCart: "Koszyk jest pusty.",
+        orderErrName: "Podaj imię i nazwisko oraz telefon.",
+        orderErrNameLen: "Imię i nazwisko muszą mieć minimum 6 znaków.",
+        orderErrAddress: "Podaj adres dostawy.",
+        orderSubject: "Zamówienie ze strony",
+        payTitle: "Wybierz sposób płatności",
+        payCod: "Płatność przy odbiorze",
+        payCard: "Płatność kartą",
+        payCardInfo: "Po potwierdzeniu otworzy się bezpieczna strona płatności kartą.",
+        payBlik: "BLIK (dane wyślemy mailem)",
+        payBankInfo: "Dane do przelewu:",
+        payCancel: "Anuluj",
+        payConfirm: "Potwierdź i wyślij",
+        paymentLabel: "Płatność",
+        contactsTitle: "Kontakt",
+        cookieText: "Strona używa plików cookies, aby działać poprawnie.",
+        cookieBtn: "Akceptuj",
+        footer: "© 2026 METKIY SHOP. Sprzedaż wyłącznie osobom pełnoletnim. Skonsultuj się z lekarzem."
+      }
+    };
+
+    // Słownik tłumaczeń wyrazów w smakach (tłumaczenie słowo po słowie)
+    const flavorDict = {
+      ru: {
+        Lemon: "Лимон", Sherbet: "Щербет", Blueberry: "Черника", Cherry: "Вишня",
+        Cranberry: "Клюква", Apple: "Яблоко", Pear: "Груша", Rose: "Роза", Mint: "Мята",
+        Cool: "Ледяная", Grape: "Виноград", Jasmine: "Жасмин", Raspberry: "Малина",
+        Lime: "Лайм", Pineapple: "Ананас", Ice: "Айс", Colada: "Колада", Lychee: "Личи",
+        Sour: "Кислый", Watermelon: "Арбуз", Gummy: "Мармелад", Strawberry: "Клубника",
+        Kiwi: "Киви", Peach: "Персик", Blackberry: "Ежевика", Blackcurrant: "Черная смородина",
+        Jack: "Джек", Menthol: "Ментол", Very: "Очень", Razz: "Малина", Lemonade: "Лимонад",
+        Fizzy: "Газированная", Pomegranate: "Гранат", Banana: "Банан", Pink: "Розовый",
+        Grapefruit: "Грейпфрут", Passion: "Маракуйя", Fruit: "Фрукт", Guava: "Гуава",
+        Elfbull: "Элфбулл", Snoow: "Сноу", Tobacco: "Табак", Cola: "Кола", Bali: "Бали",
+        Triple: "Тройной", Shot: "Шот", Pomelo: "Помело", Energy: "Энергетик", Flirt: "Флирт",
+        Berry: "Ягодная", Coconut: "Кокос", Melon: "Дыня", Tea: "Чай", Yogurt: "Йогурт",
+        Candy: "Конфета", Cream: "Крем", Dragonfruit: "Драконий фрукт", Turbo: "Турбо",
+        Wild: "Лесная", Red: "Красная", Currant: "Смородина", Yellow: "Желтая", Aloe: "Алоэ",
+        Blue: "Синий", Mr: "Мистер", Black: "Черная", Snow: "Снежная",
+        "Mr.Blue": "Мистер Блю", "ELF Jack": "ELF Джек"
+      },
+      pl: {
+        Lemon: "Cytryna", Sherbet: "Sorbet", Blueberry: "Borówka", Cherry: "Wiśnia",
+        Cranberry: "Żurawina", Apple: "Jabłko", Pear: "Gruszka", Rose: "Róża", Mint: "Mięta",
+        Cool: "Chłodna", Grape: "Winogrono", Jasmine: "Jaśmin", Raspberry: "Malina",
+        Lime: "Limonka", Pineapple: "Ananas", Ice: "Lód", Colada: "Colada", Lychee: "Liczi",
+        Sour: "Kwaśne", Watermelon: "Arbuz", Gummy: "Żelka", Strawberry: "Truskawka",
+        Kiwi: "Kiwi", Peach: "Brzoskwinia", Blackberry: "Jeżyna", Blackcurrant: "Czarna porzeczka",
+        Jack: "Jack", Menthol: "Mentol", Very: "Bardzo", Razz: "Malina", Lemonade: "Lemoniada",
+        Fizzy: "Gazowana", Pomegranate: "Granat", Banana: "Banan", Pink: "Różowa",
+        Grapefruit: "Grejpfrut", Passion: "Marakuja", Fruit: "Owoc", Guava: "Guawa",
+        Elfbull: "Elfbull", Snoow: "Snoow", Tobacco: "Tytoń", Cola: "Cola", Bali: "Bali",
+        Triple: "Potrójna", Shot: "Shot", Pomelo: "Pomelo", Energy: "Energy", Flirt: "Flirt",
+        Berry: "Jagodowa", Coconut: "Kokos", Melon: "Melon", Tea: "Herbata", Yogurt: "Jogurt",
+        Candy: "Cukierek", Cream: "Krem", Dragonfruit: "Smoczy owoc", Turbo: "Turbo",
+        Wild: "Leśna", Red: "Czerwona", Currant: "Porzeczka", Yellow: "Żółta", Aloe: "Aloes",
+        Blue: "Niebieski", Mr: "Mr", Black: "Czarna", Snow: "Śnieżna",
+        "Mr.Blue": "Mr Blue", "ELF Jack": "ELF Jack"
+      }
+    };
+
+    // Zwraca nazwę smaku w aktualnym języku (EN zostaje bez zmian)
+    function flavorName(f) {
+      if (currentLang === 'en') return f;
+      const d = flavorDict[currentLang] || {};
+      if (d[f]) return d[f];
+      return f.split(' ').map(w => d[w] || w).join(' ');
+    }
+
+    // coils – jeśli produkt ma tę właściwość, po kliknięciu „Do koszyka” pojawia się okno wyboru oporu
+    const products = [
+      { id: "elf",    cat: "liquid", flavors: ["Lemon Sherbet", "Blueberry Cherry Cranberry", "Apple Pear", "Blueberry Rose Mint", "Cool Mint", "Grape Cherry", "Jasmine Raspberry", "Lemon Lime", "Pineapple Ice", "Pineapple Colada", "Raspberry Lychee", "Sour Watermelon Gummy", "Strawberry Kiwi", "Strawberry Ice", "Peach Ice", "Apple Peach", "Strawberry Raspberry Cherry Ice", "Sour Apple", "Blackberry Lemon", "ELF Jack", "Cherry Sour Raspberry", "Blackcurrant Menthol", "Very Menthol", "Mr.Blue", "Strawberry Razz Lemonade", "Strawberry Watermelon", "Fizzy Cherry", "Blue Razz Ice", "Blueberry Raspberry Pomegranate", "Cherry Lemon Peach", "Strawberry Banana", "Strawberry Cherry Lemon", "Watermelon Cherry", "Green Grape Rose", "Watermelon", "Pink Lemonade", "Pink Grapefruit", "Kiwi Passion Fruit Guava", "Grape", "Elfbull Ice", "Snoow Tobacco", "Cola", "Cherry", "Blueberry Sour Raspberry", "Blueberry", "Blue Razz Lemonade"], name: { ru: "Элфлик 30 мл 50 мг", en: "Elfliq 30 ml 50 mg", pl: "Elfliq 30 ml 50 mg" }, price: 45 },
+      { id: "chaser", cat: "liquid", flavors: ["Bali", "Bali Triple Shot", "BlackBerry Sour Raspberry", "Blackcurrant Peach Apple", "Cola Pomelo", "Energy Raspberry", "Flirt", "Lemon Mint", "Pink Lemonade", "Strawberry Blueberry", "Triple Raspberry", "Watermelon Lemon", "Berry Lemonade", "Blackberry Lemonade", "Blueberry Mint", "Grape Mint", "Cherry Lemon", "Coconut Melon", "Kiwi Passion Fruit Guava", "Peach Tea", "Peach Yogurt", "Sour Apple", "Sour Watermelon Candy", "Strawberry Cream", "Strawberry Dragonfruit", "Turbo Mint", "Apple", "Pear", "Strawberry", "Wild Strawberry", "Raspberry", "Yellow Raspberry", "Cherry", "Yellow Cherry", "Blackcurrant", "Red Currant", "Blueberry", "Watermelon", "Melon", "Banana", "Pineapple", "Kiwi", "Lemon", "Pomegranate", "Lychee", "Yellow Dragonfruit", "Watermelon Menthol", "Cherry Menthol", "Blueberry Menthol", "Blackcurrant Menthol", "Apple Mint", "Mint", "Aloe Mint"], name: { ru: "Чайзер 30 мл 50 мг", en: "Chaser 30 ml 50 mg", pl: "Chaser 30 ml 50 mg" }, price: 45 },
+      { id: "x6",       cat: "device", name: { ru: "XROS 6", en: "XROS 6", pl: "XROS 6" }, price: 120 },
+      { id: "xrospro2", cat: "device", name: { ru: "XROS Pro 2", en: "XROS Pro 2", pl: "XROS Pro 2" }, price: 100 },
+      { id: "xros5",    cat: "device", name: { ru: "XROS 5", en: "XROS 5", pl: "XROS 5" }, price: 100 },
+      { id: "x6mini",   cat: "device", name: { ru: "XROS 6 Mini", en: "XROS 6 Mini", pl: "XROS 6 Mini" }, price: 160 },
+      { id: "xros5nano", cat: "device", name: { ru: "XROS 5 Nano", en: "XROS 5 Nano", pl: "XROS 5 Nano" }, price: 100 },
+      { id: "ox",       cat: "device", brand: "oxva", name: { ru: "Oxva Nexlim", en: "Oxva Nexlim", pl: "Oxva Nexlim" }, price: 110 },
+      { id: "xlimpro2", cat: "device", brand: "oxva", name: { ru: "Oxva Xlim Pro 2", en: "Oxva Xlim Pro 2", pl: "Oxva Xlim Pro 2" }, price: 110 },
+      { id: "xlimgo",   cat: "device", brand: "oxva", name: { ru: "Oxva Xlim Go", en: "Oxva Xlim Go", pl: "Oxva Xlim Go" }, price: 110 },
+      { id: "xlimgo2",  cat: "device", brand: "oxva", name: { ru: "Oxva Xlim Go 2", en: "Oxva Xlim Go 2", pl: "Oxva Xlim Go 2" }, price: 110 },
+      { id: "pods",     cat: "pod",    brands: ["OXVA", "XROS"], coils: ["0.4", "0.6", "0.8", "1", "1.2"], name: { ru: "Испаритель", en: "Coil", pl: "Grzała" }, price: 40 }
+    ];
+
+    const PAYMENT_METHODS = ["cod", "card", "blik"];
+
+    let currentLang = 'pl';
+    let currentCat = 'all';
+    let currentBrand = 'all';
+
+    function brandOf(p) {
+      return p.brand || 'xros'; // domyślnie XROS, OXVA ustawiona polem brand
+    }
+    let selectedDelivery = COURIERS[0].id;
+    let selectedPayment = 'cod';
+    let pendingCoilId = null;
+    let cart = {}; // { key: quantity }, key = "productId|marka|opór|smak"
+
+    function parseKey(key) {
+      const [id, brand, coil, flavor] = key.split('|');
+      return { id, brand, coil, flavor, product: products.find(x => x.id === id) };
+    }
+
+    function itemLabel(key) {
+      const { product, brand, coil, flavor } = parseKey(key);
+      let label = product.name[currentLang];
+      if (flavor) label += ` ${flavorName(flavor)}`;
+      if (brand) label += ` ${brand}`;
+      if (coil) label += ` (${coil} Ω)`;
+      return label;
+    }
+
+    function showCatalog(cat) {
+      document.getElementById('catalogSection').classList.remove('hidden');
+      if (cat) setCat(cat);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = texts[lang][el.dataset.i18n];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = texts[lang][el.dataset.i18nPh];
+      });
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      document.getElementById('pickupAddress').textContent = PICKUP_ADDRESS;
+      renderFilters();
+      renderBrands();
+      renderCatalog();
+      renderDeliveryOptions();
+      renderCart();
+      if (!document.getElementById('payModal').classList.contains('hidden')) {
+        renderPayOptions();
+      }
+      if (!document.getElementById('coilModal').classList.contains('hidden')) {
+        renderCoilOptions();
+      }
+    }
+
+    function renderFilters() {
+      const t = texts[currentLang];
+      const cats = [
+        { id: 'all', label: t.catAll },
+        { id: 'liquid', label: t.catLiquid },
+        { id: 'device', label: t.catDevice },
+        { id: 'pod', label: t.catPod }
+      ];
+      document.getElementById('filters').innerHTML = cats.map(c => `
+        <button class="filter-btn ${c.id === currentCat ? 'active' : ''}" onclick="setCat('${c.id}')">${c.label}</button>
+      `).join('');
+    }
+
+    function setCat(cat) {
+      currentCat = cat;
+      currentBrand = 'all';
+      renderFilters();
+      renderBrands();
+      renderCatalog();
+    }
+
+    function renderBrands() {
+      const t = texts[currentLang];
+      const el = document.getElementById('brandFilters');
+      if (currentCat !== 'device') {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+      el.classList.remove('hidden');
+      const brands = [
+        { id: 'all', label: t.brandAll },
+        { id: 'xros', label: 'XROS' },
+        { id: 'oxva', label: 'OXVA' }
+      ];
+      el.innerHTML = brands.map(b => `
+        <button class="filter-btn ${b.id === currentBrand ? 'active' : ''}" onclick="setBrand('${b.id}')">${b.label}</button>
+      `).join('');
+    }
+
+    function setBrand(brand) {
+      currentBrand = brand;
+      renderBrands();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const t = texts[currentLang];
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const matches = p => !q ||
+        p.name[currentLang].toLowerCase().includes(q) ||
+        (p.flavors || []).some(f => f.toLowerCase().includes(q));
+      const list = products.filter(p =>
+        (currentCat === 'all' || p.cat === currentCat) &&
+        (currentBrand === 'all' || brandOf(p) === currentBrand) &&
+        matches(p)
+      );
+      document.getElementById('catalog').innerHTML = list.map(p => `
+        <div class="product">
+          <img class="product-img" src="images/${p.id}.jpg" alt="${p.name[currentLang]}" onerror="this.style.display='none'">
+          <h3>${p.name[currentLang]}</h3>
+          <p class="price">${p.price} zł</p>
+          <button class="btn" onclick="addToCart('${p.id}')">${t.addToCart}</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (p.coils || p.flavors) {
+        openCoilModal(id);
+        return;
+      }
+      addKeyToCart(id);
+    }
+
+    function addKeyToCart(key) {
+      cart[key] = (cart[key] || 0) + 1;
+      renderCart();
+    }
+
+    // ====== WYBÓR OPORU / SMAKU ======
+    function openCoilModal(id) {
+      pendingCoilId = id;
+      renderCoilOptions();
+      document.getElementById('coilModal').classList.remove('hidden');
+    }
+
+    function closeCoilModal() {
+      document.getElementById('coilModal').classList.add('hidden');
+      pendingCoilId = null;
+    }
+
+    function renderCoilOptions() {
+      const t = texts[currentLang];
+      const product = products.find(x => x.id === pendingCoilId);
+      if (!product) return;
+      document.querySelector('#coilModal h2').textContent = product.flavors ? t.flavorTitle : t.coilTitle;
+      const flavorHtml = product.flavors ? `
+        <p><strong>${t.flavorLabel}</strong></p>
+        ${product.flavors.map((f, i) => `
+          <label>
+            <input type="radio" name="flavor" value="${f}" ${i === 0 ? 'checked' : ''}>
+            <span>${flavorName(f)}</span>
+          </label>`).join('')}` : '';
+      const brandsHtml = product.brands ? `
+        <p><strong>${t.brandLabel}</strong></p>
+        ${product.brands.map((b, i) => `
+          <label>
+            <input type="radio" name="gbrand" value="${b}" ${i === 0 ? 'checked' : ''}>
+            <span>${b}</span>
+          </label>`).join('')}` : '';
+      const coilsHtml = product.coils ? `
+        <p style="margin-top:0.75rem;"><strong>${t.coilLabel}</strong></p>
+        ${product.coils.map((c, i) => `
+          <label>
+            <input type="radio" name="coil" value="${c}" ${i === 0 ? 'checked' : ''}>
+            <span>${c} Ω</span>
+          </label>`).join('')}` : '';
+      document.getElementById('coilOptions').innerHTML = flavorHtml + brandsHtml + coilsHtml;
+    }
+
+    function confirmCoil() {
+      if (!pendingCoilId) return;
+      const product = products.find(x => x.id === pendingCoilId);
+      const coil = document.querySelector('input[name="coil"]:checked');
+      const brand = document.querySelector('input[name="gbrand"]:checked');
+      const flavor = document.querySelector('input[name="flavor"]:checked');
+      if (product.coils && !coil) return;
+      if (product.flavors && !flavor) return;
+      const key = [pendingCoilId, brand ? brand.value : '', coil ? coil.value : '', flavor ? flavor.value : ''].join('|');
+      closeCoilModal();
+      addKeyToCart(key);
+    }
+
+    function changeQty(key, delta) {
+      cart[key] = (cart[key] || 0) + delta;
+      if (cart[key] <= 0) delete cart[key];
+      renderCart();
+    }
+
+    function removeFromCart(key) {
+      delete cart[key];
+      renderCart();
+    }
+
+    function getItemsTotal() {
+      return Object.entries(cart).reduce((sum, [key, qty]) => {
+        const { product } = parseKey(key);
+        return sum + (product ? product.price * qty : 0);
+      }, 0);
+    }
+
+    function isPickup() {
+      return selectedDelivery === 'pickup';
+    }
+
+    function getDeliveryCost() {
+      if (isPickup()) return 0;
+      return COURIERS.find(c => c.id === selectedDelivery).price;
+    }
+
+    function getDeliveryName() {
+      if (isPickup()) return texts[currentLang].deliveryPickup;
+      const c = COURIERS.find(c => c.id === selectedDelivery);
+      return `${c.name} (${c.price} zł)`;
+    }
+
+    function getOrderTotal() {
+      return getItemsTotal() + getDeliveryCost();
+    }
+
+    function renderDeliveryOptions() {
+      const t = texts[currentLang];
+      const options = COURIERS.map(c => ({ id: c.id, label: `${c.name} (+${c.price} zł)` }))
+        .concat([{ id: 'pickup', label: t.deliveryPickup }]);
+
+      document.getElementById('deliveryOptions').innerHTML = options.map(o => `
+        <label>
+          <input type="radio" name="delivery" value="${o.id}" ${o.id === selectedDelivery ? 'checked' : ''}
+                 onchange="setDelivery('${o.id}')">
+          <span>${o.label}</span>
+        </label>
+      `).join('');
+
+      updateDeliveryUI();
+    }
+
+    function setDelivery(id) {
+      selectedDelivery = id;
+      updateDeliveryUI();
+      renderCart();
+    }
+
+    function updateDeliveryUI() {
+      document.getElementById('addressRow').classList.toggle('hidden', isPickup());
+      document.getElementById('pickupInfo').classList.toggle('hidden', !isPickup());
+    }
+
+    function renderCart() {
+      const t = texts[currentLang];
+      const keys = Object.keys(cart);
+      const count = keys.reduce((s, k) => s + cart[k], 0);
+      document.getElementById('cartCount').textContent = count;
+
+      const itemsEl = document.getElementById('cartItems');
+      if (keys.length === 0) {
+        itemsEl.innerHTML = `<p class="empty">${t.cartEmpty}</p>`;
+      } else {
+        itemsEl.innerHTML = keys.map(key => {
+          const { product } = parseKey(key);
+          const qty = cart[key];
+          return `
+            <div class="cart-item">
+              <span>${itemLabel(key)}</span>
+              <div class="qty">
+                <button class="btn btn-small" onclick="changeQty('${key}', -1)">−</button>
+                <span>${qty}</span>
+                <button class="btn btn-small" onclick="changeQty('${key}', 1)">+</button>
+              </div>
+              <span>${product.price * qty} zł</span>
+              <button class="btn btn-remove btn-small" onclick="removeFromCart('${key}')">✕</button>
+            </div>`;
+        }).join('');
+      }
+
+      document.getElementById('cart').classList.toggle('hidden', keys.length === 0);
+      const total = getItemsTotal() + (keys.length ? getDeliveryCost() : 0);
+      document.getElementById('cartTotal').textContent = total + ' zł';
+    }
+
+    // ====== PŁATNOŚĆ ======
+    function placeOrder() {
+      const t = texts[currentLang];
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (Object.keys(cart).length === 0) return alert(t.orderErrCart);
+      if (!name || !phone) return alert(t.orderErrName);
+      if (name.length < 6) return alert(t.orderErrNameLen);
+
+      openDeliveryModal();
+    }
+
+    function openDeliveryModal() {
+      renderDeliveryOptions();
+      document.getElementById('deliveryModal').classList.remove('hidden');
+    }
+
+    function closeDeliveryModal() {
+      document.getElementById('deliveryModal').classList.add('hidden');
+    }
+
+    function confirmDelivery() {
+      const t = texts[currentLang];
+      const address = document.getElementById('address').value.trim();
+      if (!isPickup() && !address) return alert(t.orderErrAddress);
+      closeDeliveryModal();
+      openPayModal();
+    }
+
+    function openPayModal() {
+      renderPayOptions();
+      document.getElementById('payModal').classList.remove('hidden');
+    }
+
+    function closePayModal() {
+      document.getElementById('payModal').classList.add('hidden');
+    }
+
+    function backToDelivery() {
+      closePayModal();
+      openDeliveryModal();
+    }
+
+    function renderPayOptions() {
+      const t = texts[currentLang];
+      document.getElementById('payOptions').innerHTML = PAYMENT_METHODS.map(id => `
+        <label>
+          <input type="radio" name="payment" value="${id}" ${id === selectedPayment ? 'checked' : ''}
+                 onchange="setPayment('${id}')">
+          <span>${t['pay' + capitalize(id)]}</span>
+        </label>
+      `).join('');
+      document.getElementById('payTotal').textContent = getOrderTotal() + ' zł';
+      updateBankInfo();
+    }
+
+    function capitalize(s) {
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function setPayment(id) {
+      selectedPayment = id;
+      updateBankInfo();
+    }
+
+    function updateBankInfo() {
+      const t = texts[currentLang];
+      const el = document.getElementById('bankInfo');
+      const show = selectedPayment === 'card';
+      el.classList.toggle('hidden', !show);
+      if (show) el.textContent = t.payCardInfo;
+    }
+
+    function getPaymentName() {
+      return texts[currentLang]['pay' + capitalize(selectedPayment)];
+    }
+
+    function confirmOrder() {
+      const t = texts[currentLang];
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      const lines = Object.keys(cart).map(key => {
+        const { product } = parseKey(key);
+        return `${itemLabel(key)} x${cart[key]} = ${product.price * cart[key]} zł`;
+      });
+      lines.push('');
+      lines.push(`${t.deliveryTitle}: ${getDeliveryName()}`);
+      lines.push(`${t.deliveryCostLabel}: ${getDeliveryCost()} zł`);
+      lines.push(`${t.paymentLabel}: ${getPaymentName()}`);
+      lines.push(`${t.totalLabel} ${getOrderTotal()} zł`);
+      lines.push('');
+      lines.push(`${t.nameLabel}: ${name}`);
+      lines.push(`${t.phoneLabel}: ${phone}`);
+      lines.push(isPickup() ? `${t.pickupAddressLabel} ${PICKUP_ADDRESS}` : `${t.addressLabel}: ${address}`);
+
+      const subject = encodeURIComponent(`${t.orderSubject} - ${name}`);
+      const body = encodeURIComponent(lines.join('\n'));
+      closePayModal();
+      if (selectedPayment === 'card') {
+        window.open(CARD_PAYMENT_URL, '_blank');
+      }
+      window.location.href = `mailto:${SHOP_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function confirmAge() {
+      document.getElementById('ageModal').classList.add('hidden');
+    }
+
+    function acceptCookies() {
+      document.getElementById('cookieBar').classList.add('hidden');
+    }
+
+    // ====== TRYB JASNY / CIEMNY ======
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const dark = !document.body.classList.contains('dark');
+      applyTheme(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    try {
+      applyTheme(localStorage.getItem('theme') === 'dark');
+    } catch (e) {
+      applyTheme(false);
+    }
+
+    setLang('pl');
+  </script>
+</body>
+</html>
